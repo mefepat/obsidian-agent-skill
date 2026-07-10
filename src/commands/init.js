@@ -4,9 +4,11 @@ const readline = require('node:readline/promises');
 const { readConfig, writeConfig } = require('../lib/globalConfig');
 const { createLink } = require('../lib/link');
 const { injectBlock } = require('../lib/injectBlock');
-const { printBrand, animateStep } = require('../lib/brand');
+const { printBrand, printSuccessBrand, animateStep } = require('../lib/brand');
+const { isObsidianVault } = require('../lib/vault');
 
-const SUBFOLDERS = ['Notlar', 'Kararlar', 'Log'];
+const SUBFOLDERS = ['Notes', 'Decisions', 'Log'];
+const LEGACY_SUBFOLDER_NAMES = { Notes: 'Notlar', Decisions: 'Kararlar' };
 const TARGET_FILES = ['CLAUDE.md', 'AGENTS.md', '.cursorrules'];
 
 async function promptForVaultPath() {
@@ -19,16 +21,24 @@ async function promptForVaultPath() {
   }
 }
 
-async function run() {
+async function run(options) {
   await printBrand();
 
   const projectName = path.basename(process.cwd());
   let cfg = readConfig();
 
-  if (!cfg.vaultPath) {
+  if (options && options.vault) {
+    const vaultPath = path.resolve(options.vault);
+    if (!isObsidianVault(vaultPath)) {
+      console.error(`Not an Obsidian vault (missing .obsidian folder): ${vaultPath}`);
+      process.exit(1);
+    }
+    writeConfig({ vaultPath });
+    cfg = { vaultPath };
+  } else if (!isObsidianVault(cfg.vaultPath || '')) {
     let vaultPath = await promptForVaultPath();
-    while (!fs.existsSync(vaultPath)) {
-      console.log(`Path does not exist: ${vaultPath}`);
+    while (!isObsidianVault(vaultPath)) {
+      console.log(`Not an Obsidian vault (missing .obsidian folder): ${vaultPath}`);
       vaultPath = await promptForVaultPath();
     }
     vaultPath = path.resolve(vaultPath);
@@ -40,7 +50,14 @@ async function run() {
   
   await animateStep('Creating vault directory structure in Obsidian', async () => {
     for (const sub of SUBFOLDERS) {
-      fs.mkdirSync(path.join(projectVaultDir, sub), { recursive: true });
+      const target = path.join(projectVaultDir, sub);
+      const legacyName = LEGACY_SUBFOLDER_NAMES[sub];
+      const legacy = legacyName ? path.join(projectVaultDir, legacyName) : null;
+      if (!fs.existsSync(target) && legacy && fs.existsSync(legacy)) {
+        fs.renameSync(legacy, target);
+      } else {
+        fs.mkdirSync(target, { recursive: true });
+      }
     }
   });
 
@@ -67,6 +84,8 @@ async function run() {
   console.log(`  Updated Files:     \x1b[36m${TARGET_FILES.join(', ')}\x1b[0m`);
   console.log('');
   console.log('  \x1b[90mNote: ./obsidian-brain is a junction/symlink — add it to your .gitignore.\x1b[0m');
+  console.log('');
+  await printSuccessBrand();
 }
 
 module.exports = { run };

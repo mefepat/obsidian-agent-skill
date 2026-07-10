@@ -40,7 +40,7 @@ run after that, in any project, reuses the saved path automatically.
 
 Running `init` inside a project does three things:
 
-1. **Creates a vault folder** for the project: `<vault>/<project-name>/{Notlar,Kararlar,Log}`.
+1. **Creates a vault folder** for the project: `<vault>/<project-name>/{Notes,Decisions,Log}`.
 2. **Links that folder into your project** as `./obsidian-brain` — a
    directory junction on Windows, a symlink on macOS/Linux. No admin rights
    required, and nothing is copied: it's a live pointer into your vault.
@@ -72,8 +72,8 @@ project's folder name:
 
 ```
 <vault>/<project-name>/
-├── Notlar/     # notes — bugs fixed, things learned
-├── Kararlar/   # decisions — what was decided and why
+├── Notes/      # notes — bugs fixed, things learned
+├── Decisions/  # decisions — what was decided and why
 └── Log/        # session logs — dated summaries
 ```
 

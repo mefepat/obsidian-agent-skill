@@ -11,8 +11,9 @@ program
 program
   .command('init')
   .description('Link this project to your Obsidian vault and wire up agent instructions')
-  .action(async () => {
-    await initCommand.run();
+  .option('--vault <path>', 'set the Obsidian vault path for this run')
+  .action(async (options) => {
+    await initCommand.run(options);
   });
 
 program

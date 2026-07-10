@@ -2,7 +2,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const CONFIG_DIR = path.join(os.homedir(), '.obsidian-agent-skill');
+const CONFIG_DIR = process.env.OBSIDIAN_AGENT_SKILL_CONFIG_DIR
+  || path.join(os.homedir(), '.obsidian-agent-skill');
 const CONFIG_FILE = path.join(CONFIG_DIR, 'config.json');
 
 function readConfig() {
