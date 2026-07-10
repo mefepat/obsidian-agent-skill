@@ -30,12 +30,12 @@ async function main() {
       );
     }
 
-    const linkPath = path.join(fakeProjectDir, 'obsidian-beyin');
-    assert.ok(fs.existsSync(linkPath), 'expected obsidian-beyin link to exist');
+    const linkPath = path.join(fakeProjectDir, 'obsidian-brain');
+    assert.ok(fs.existsSync(linkPath), 'expected obsidian-brain link to exist');
     const linkStat = fs.lstatSync(linkPath);
     assert.ok(
       linkStat.isSymbolicLink() || linkStat.isDirectory(),
-      'expected obsidian-beyin to be a link or junction'
+      'expected obsidian-brain to be a link or junction'
     );
 
     for (const file of ['CLAUDE.md', 'AGENTS.md', '.cursorrules']) {

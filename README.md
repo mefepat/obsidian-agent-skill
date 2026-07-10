@@ -1,33 +1,55 @@
 # obsidian-agent-skill
 
-Give your AI coding agent a persistent, human-readable memory in Obsidian.
+Give your AI coding agent a persistent, human-readable memory — stored as
+plain markdown inside your own Obsidian vault.
+
+[![npm version](https://img.shields.io/npm/v/obsidian-agent-skill.svg)](https://www.npmjs.com/package/obsidian-agent-skill)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 ## Why
 
-AI coding agents forget everything between sessions. Storing their
-decisions, notes, and session logs as plain markdown inside an Obsidian
-vault makes that memory durable, human-browsable, and graph-linkable — you
-get to see what your agent has been thinking, and it gets to read its own
-history back.
+AI coding agents forget everything between sessions. `obsidian-agent-skill`
+fixes that by giving the agent a real place to write things down: its
+decisions, its notes, its session logs — all as plain `.md` files inside an
+Obsidian vault you already own. That memory is durable, human-browsable, and
+graph-linkable — you get to see what your agent has been thinking, and it
+gets to read its own history back the next time it starts.
+
+It works with **any** agent that reads a `CLAUDE.md`, `AGENTS.md`, or
+`.cursorrules` file — no per-tool plugin, no proprietary format.
 
 ## Install & Quick start
 
-```
+Run once per project, no install needed:
+
+```bash
 npx obsidian-agent-skill init
 ```
 
-Run this inside any project folder. The first run asks for your Obsidian
-vault path once; every run after that reuses the saved path.
+Or install it globally if you'll use it across many projects:
+
+```bash
+npm install -g obsidian-agent-skill
+oas init
+```
+
+The first run asks for your Obsidian vault path once (saved globally); every
+run after that, in any project, reuses the saved path automatically.
 
 ## What it does
 
-- Creates `<vault>/<project-name>/{Notlar,Kararlar,Log}` inside your vault.
-- Links that folder into your project as `./obsidian-beyin` (a junction on
-  Windows, a symlink on macOS/Linux — no admin rights required).
-- Injects a shared instruction block into `CLAUDE.md`, `AGENTS.md`, and
-  `.cursorrules` in your project root, telling any agent that reads one of
-  those files to read `./obsidian-beyin` before starting work and write
-  decisions/notes/session logs there as it goes.
+Running `init` inside a project does three things:
+
+1. **Creates a vault folder** for the project: `<vault>/<project-name>/{Notlar,Kararlar,Log}`.
+2. **Links that folder into your project** as `./obsidian-brain` — a
+   directory junction on Windows, a symlink on macOS/Linux. No admin rights
+   required, and nothing is copied: it's a live pointer into your vault.
+3. **Injects a shared instruction block** into `CLAUDE.md`, `AGENTS.md`, and
+   `.cursorrules` in your project root, telling any agent that reads one of
+   those files to check `./obsidian-brain` before starting work, and to keep
+   writing decisions, notes, and session logs there as it goes.
+
+Run it again any time — it's idempotent and safe to re-run.
 
 ## Supported agents
 
@@ -37,22 +59,30 @@ automatically, with no per-tool setup.
 
 ## Commands reference
 
-- `obsidian-agent-skill init` (alias: `oas init`) — link the current
-  project to your vault and update the agent-config files.
-- `obsidian-agent-skill config` — print the currently configured vault
-  path.
-- `obsidian-agent-skill config --vault <path>` — set the vault path.
+| Command | Alias | What it does |
+|---|---|---|
+| `obsidian-agent-skill init` | `oas init` | Link the current project to your vault and update the agent-config files. |
+| `obsidian-agent-skill config` | `oas config` | Print the currently configured vault path. |
+| `obsidian-agent-skill config --vault <path>` | `oas config --vault <path>` | Set (or change) the vault path. |
 
 ## How the vault folder maps
 
 Each project gets its own folder under your vault, named after the
-project's folder name: `<vault>/<project-name>/{Notlar,Kararlar,Log}`.
-`./obsidian-beyin` in your project is a symlink/junction pointing at that
+project's folder name:
+
+```
+<vault>/<project-name>/
+├── Notlar/     # notes — bugs fixed, things learned
+├── Kararlar/   # decisions — what was decided and why
+└── Log/        # session logs — dated summaries
+```
+
+`./obsidian-brain` in your project is a symlink/junction pointing at that
 folder — it isn't real content living inside your repo, so add it to your
 project's `.gitignore`:
 
 ```
-obsidian-beyin
+obsidian-brain
 ```
 
 ## Platform notes
@@ -66,17 +96,24 @@ obsidian-beyin
 Deleting the junction/symlink itself is always safe and never touches your
 vault contents:
 
-- Windows: `rmdir obsidian-beyin`
-- macOS/Linux: `rm obsidian-beyin`
+- Windows: `rmdir obsidian-brain`
+- macOS/Linux: `rm obsidian-brain`
 
-Do **not** delete it with a recursive flag (e.g. `rm -rf obsidian-beyin` or
-`Remove-Item obsidian-beyin -Recurse`) — on some platforms/tools that can
+Do **not** delete it with a recursive flag (e.g. `rm -rf obsidian-brain` or
+`Remove-Item obsidian-brain -Recurse`) — on some platforms/tools that can
 follow the link and delete the vault contents behind it instead of just the
 link itself. Plain `rm`/`rmdir` removes only the link.
 
 ## Contributing
 
-Issues and PRs welcome. See [LICENSE](./LICENSE).
+Issues and PRs welcome — see [LICENSE](./LICENSE) for terms.
+
+## Contact
+
+Built by [Patch Automation](https://www.patchtr.com).
+
+- Website: [www.patchtr.com](https://www.patchtr.com)
+- Email: [info@patchtr.com](mailto:info@patchtr.com)
 
 ## License
 

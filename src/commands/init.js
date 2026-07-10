@@ -4,6 +4,7 @@ const readline = require('node:readline/promises');
 const { readConfig, writeConfig } = require('../lib/globalConfig');
 const { createLink } = require('../lib/link');
 const { injectBlock } = require('../lib/injectBlock');
+const { printBrand, animateStep } = require('../lib/brand');
 
 const SUBFOLDERS = ['Notlar', 'Kararlar', 'Log'];
 const TARGET_FILES = ['CLAUDE.md', 'AGENTS.md', '.cursorrules'];
@@ -19,6 +20,8 @@ async function promptForVaultPath() {
 }
 
 async function run() {
+  await printBrand();
+
   const projectName = path.basename(process.cwd());
   let cfg = readConfig();
 
@@ -34,27 +37,36 @@ async function run() {
   }
 
   const projectVaultDir = path.join(cfg.vaultPath, projectName);
-  for (const sub of SUBFOLDERS) {
-    fs.mkdirSync(path.join(projectVaultDir, sub), { recursive: true });
-  }
+  
+  await animateStep('Creating vault directory structure in Obsidian', async () => {
+    for (const sub of SUBFOLDERS) {
+      fs.mkdirSync(path.join(projectVaultDir, sub), { recursive: true });
+    }
+  });
 
-  const linkPath = path.join(process.cwd(), 'obsidian-beyin');
-  createLink(projectVaultDir, linkPath);
+  const linkPath = path.join(process.cwd(), 'obsidian-brain');
+  
+  await animateStep('Linking ./obsidian-brain to vault directory', async () => {
+    createLink(projectVaultDir, linkPath);
+  });
 
-  const blockTemplate = fs.readFileSync(
-    path.join(__dirname, '..', 'templates', 'block.md'),
-    'utf8'
-  );
-  for (const file of TARGET_FILES) {
-    injectBlock(path.join(process.cwd(), file), blockTemplate);
-  }
+  await animateStep('Injecting instructions into agent configuration files', async () => {
+    const blockTemplate = fs.readFileSync(
+      path.join(__dirname, '..', 'templates', 'block.md'),
+      'utf8'
+    );
+    for (const file of TARGET_FILES) {
+      injectBlock(path.join(process.cwd(), file), blockTemplate);
+    }
+  });
 
   console.log('');
-  console.log(`Vault path: ${cfg.vaultPath}`);
-  console.log(`Project vault dir: ${projectVaultDir}`);
-  console.log(`Linked: ./obsidian-beyin -> ${projectVaultDir}`);
-  console.log(`Updated: ${TARGET_FILES.join(', ')}`);
-  console.log('Note: ./obsidian-beyin is a junction/symlink — add it to .gitignore.');
+  console.log(`  Vault Path:        \x1b[36m${cfg.vaultPath}\x1b[0m`);
+  console.log(`  Project Vault Dir: \x1b[36m${projectVaultDir}\x1b[0m`);
+  console.log(`  Local Link:        \x1b[36m./obsidian-brain\x1b[0m`);
+  console.log(`  Updated Files:     \x1b[36m${TARGET_FILES.join(', ')}\x1b[0m`);
+  console.log('');
+  console.log('  \x1b[90mNote: ./obsidian-brain is a junction/symlink — add it to your .gitignore.\x1b[0m');
 }
 
 module.exports = { run };

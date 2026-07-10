@@ -1,19 +1,19 @@
 <!-- obsidian-agent-skill:start -->
 ## Memory (obsidian-agent-skill)
 
-This project uses `./obsidian-beyin/` (linked to your Obsidian vault) as
+This project uses `./obsidian-brain/` (linked to your Obsidian vault) as
 persistent, human-observable memory. You read it automatically at the start
 of a session, but keeping it updated during the session is your
 responsibility. Follow these rules:
 
-- Before starting a new task, scan `./obsidian-beyin/Kararlar/` and
-  `./obsidian-beyin/Notlar/` for `.md` files relevant to it and read them.
+- Before starting a new task, scan `./obsidian-brain/Kararlar/` and
+  `./obsidian-brain/Notlar/` for `.md` files relevant to it and read them.
 - When you make an important architectural or technical decision, write a
-  short, clearly-titled `.md` file under `./obsidian-beyin/Kararlar/`
+  short, clearly-titled `.md` file under `./obsidian-brain/Kararlar/`
   explaining what was decided and why.
 - When you fix a bug or learn something that could recur, add a note under
-  `./obsidian-beyin/Notlar/`.
+  `./obsidian-brain/Notlar/`.
 - At the end of a significant session, leave a file under
-  `./obsidian-beyin/Log/` with the date and a short summary.
+  `./obsidian-brain/Log/` with the date and a short summary.
 - Keep these files short and technical — no filler.
 <!-- obsidian-agent-skill:end -->

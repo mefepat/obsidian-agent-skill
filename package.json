@@ -1,6 +1,6 @@
 {
   "name": "obsidian-agent-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn an Obsidian vault into observable, cross-platform memory for AI coding agents (Claude Code, Cursor, etc.)",
   "license": "MIT",
   "type": "commonjs",
@@ -11,7 +11,14 @@
   "files": ["bin", "src", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "keywords": ["obsidian", "ai-agent", "claude-code", "cursor", "memory", "cli"],
+  "homepage": "https://www.patchtr.com",
+  "author": {
+    "name": "Patch Automation",
+    "email": "info@patchtr.com",
+    "url": "https://www.patchtr.com"
+  },
   "repository": { "type": "git", "url": "git+https://github.com/mefepat/obsidian-agent-skill.git" },
+  "bugs": { "url": "https://github.com/mefepat/obsidian-agent-skill/issues" },
   "dependencies": {
     "commander": "^13.1.0"
   },

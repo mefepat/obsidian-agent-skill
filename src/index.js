@@ -19,8 +19,8 @@ program
   .command('config')
   .description('View or set the Obsidian vault path')
   .option('--vault <path>', 'set the Obsidian vault path')
-  .action((options) => {
-    configCommand.run(options);
+  .action(async (options) => {
+    await configCommand.run(options);
   });
 
 program.parse(process.argv);
