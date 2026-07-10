@@ -1,4 +1,5 @@
 const fs = require('fs');
+const path = require('path');
 const { readConfig, writeConfig } = require('../lib/globalConfig');
 
 function run(options) {
@@ -7,7 +8,7 @@ function run(options) {
       console.error(`Path does not exist: ${options.vault}`);
       process.exit(1);
     }
-    writeConfig({ vaultPath: options.vault });
+    writeConfig({ vaultPath: path.resolve(options.vault) });
     console.log(`Vault path set to: ${options.vault}`);
     return;
   }

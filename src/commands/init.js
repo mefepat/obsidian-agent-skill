@@ -28,6 +28,7 @@ async function run() {
       console.log(`Path does not exist: ${vaultPath}`);
       vaultPath = await promptForVaultPath();
     }
+    vaultPath = path.resolve(vaultPath);
     writeConfig({ vaultPath });
     cfg = { vaultPath };
   }
