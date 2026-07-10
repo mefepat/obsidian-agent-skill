@@ -1,4 +1,5 @@
 const { Command } = require('commander');
+const initCommand = require('./commands/init');
 const configCommand = require('./commands/config');
 
 const program = new Command();
@@ -6,6 +7,13 @@ const program = new Command();
 program
   .name('obsidian-agent-skill')
   .description('Give your AI coding agent a persistent, human-readable memory in Obsidian.');
+
+program
+  .command('init')
+  .description('Link this project to your Obsidian vault and wire up agent instructions')
+  .action(async () => {
+    await initCommand.run();
+  });
 
 program
   .command('config')
