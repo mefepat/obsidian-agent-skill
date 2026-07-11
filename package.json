@@ -1,6 +1,6 @@
 {
   "name": "obsidian-agent-skill",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Turn an Obsidian vault into observable, cross-platform memory for AI coding agents (Claude Code, Cursor, etc.)",
   "license": "MIT",
   "type": "commonjs",
@@ -23,6 +23,6 @@
     "commander": "^13.1.0"
   },
   "scripts": {
-    "test": "node test/smoke.test.js"
+    "test": "node test/smoke.test.js && node test/unit.test.js"
   }
 }

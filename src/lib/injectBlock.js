@@ -17,6 +17,15 @@ function injectBlock(filePath, blockContent) {
     fs.writeFileSync(filePath, before + blockContent + after, 'utf8');
     return;
   }
+  if (startIdx !== -1 || endIdx !== -1) {
+    console.warn(
+      `Warning: found orphan obsidian-agent-skill marker in ${filePath} (missing its pair). Removing it and re-inserting a fresh block.`
+    );
+    const orphanMarker = startIdx !== -1 ? START_MARKER : END_MARKER;
+    const stripped = original.split(orphanMarker).join('');
+    fs.writeFileSync(filePath, stripped + '\n\n' + blockContent, 'utf8');
+    return;
+  }
   fs.writeFileSync(filePath, original + '\n\n' + blockContent, 'utf8');
 }
 

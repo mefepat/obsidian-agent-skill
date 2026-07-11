@@ -93,6 +93,30 @@ async function main() {
     }
     assert.ok(threw, 'expected init to reject a --vault path missing .obsidian');
 
+    // custom subfolder names configured in config.json must be honored
+    const customProjectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oas-smoke-custom-'));
+    try {
+      writeConfig({ vaultPath: fakeVaultDir, subfolders: ['Ideas', 'Choices', 'Diary'] });
+      process.chdir(customProjectDir);
+      await initCommand.run();
+
+      const customProjectVaultDir = path.join(fakeVaultDir, path.basename(customProjectDir));
+      for (const sub of ['Ideas', 'Choices', 'Diary']) {
+        assert.ok(
+          fs.existsSync(path.join(customProjectVaultDir, sub)),
+          `expected custom vault subfolder to exist: ${sub}`
+        );
+      }
+      const customClaudeContent = fs.readFileSync(path.join(customProjectDir, 'CLAUDE.md'), 'utf8');
+      assert.ok(
+        customClaudeContent.includes('obsidian-brain/Choices'),
+        'expected injected block to reference the custom subfolder name'
+      );
+    } finally {
+      process.chdir(originalCwd);
+      fs.rmSync(customProjectDir, { recursive: true, force: true });
+    }
+
     console.log('smoke test: OK');
   } finally {
     process.chdir(originalCwd);

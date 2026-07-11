@@ -15,7 +15,7 @@ async function run(options) {
     }
 
     await animateStep('Saving Obsidian vault configuration path', async () => {
-      writeConfig({ vaultPath: absolutePath });
+      writeConfig({ ...readConfig(), vaultPath: absolutePath });
     });
 
     console.log(`\n  Vault path successfully set to: \x1b[36m${absolutePath}\x1b[0m\n`);

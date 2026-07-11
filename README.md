@@ -15,8 +15,9 @@ Obsidian vault you already own. That memory is durable, human-browsable, and
 graph-linkable — you get to see what your agent has been thinking, and it
 gets to read its own history back the next time it starts.
 
-It works with **any** agent that reads a `CLAUDE.md`, `AGENTS.md`, or
-`.cursorrules` file — no per-tool plugin, no proprietary format.
+It works with **any** agent that reads a `CLAUDE.md`, `AGENTS.md`,
+`.cursorrules`, `GEMINI.md`, or `.windsurfrules` file — no per-tool plugin,
+no proprietary format.
 
 ## Install & Quick start
 
@@ -44,18 +45,24 @@ Running `init` inside a project does three things:
 2. **Links that folder into your project** as `./obsidian-brain` — a
    directory junction on Windows, a symlink on macOS/Linux. No admin rights
    required, and nothing is copied: it's a live pointer into your vault.
-3. **Injects a shared instruction block** into `CLAUDE.md`, `AGENTS.md`, and
-   `.cursorrules` in your project root, telling any agent that reads one of
-   those files to check `./obsidian-brain` before starting work, and to keep
-   writing decisions, notes, and session logs there as it goes.
+3. **Injects a shared instruction block** into `CLAUDE.md`, `AGENTS.md`,
+   `.cursorrules`, `GEMINI.md`, and `.windsurfrules` in your project root,
+   telling any agent that reads one of those files to check
+   `./obsidian-brain` before starting work, and to keep writing decisions,
+   notes, and session logs there as it goes.
+4. **Adds `obsidian-brain` to `.gitignore`** automatically if a `.gitignore`
+   already exists in the project.
 
-Run it again any time — it's idempotent and safe to re-run.
+Run it again any time — it's idempotent and safe to re-run. Re-running also
+detects if you've since changed your vault path (`config --vault`) and
+relinks `./obsidian-brain` to the new location.
 
 ## Supported agents
 
-Any AI coding tool that reads `CLAUDE.md`, `AGENTS.md`, or `.cursorrules` —
-including Claude Code and Cursor — picks up the same memory convention
-automatically, with no per-tool setup.
+Any AI coding tool that reads `CLAUDE.md`, `AGENTS.md`, `.cursorrules`,
+`GEMINI.md`, or `.windsurfrules` — including Claude Code, Cursor, Gemini CLI,
+and Windsurf — picks up the same memory convention automatically, with no
+per-tool setup.
 
 ## Commands reference
 
@@ -78,11 +85,23 @@ project's folder name:
 ```
 
 `./obsidian-brain` in your project is a symlink/junction pointing at that
-folder — it isn't real content living inside your repo, so add it to your
-project's `.gitignore`:
+folder — it isn't real content living inside your repo. `init` adds it to
+your project's `.gitignore` automatically if one exists; otherwise add it
+yourself:
 
 ```
 obsidian-brain
+```
+
+The three subfolder names can be customized by adding a `subfolders` array
+(exactly 3 entries, in the same order) to
+`~/.obsidian-agent-skill/config.json`:
+
+```json
+{
+  "vaultPath": "/path/to/vault",
+  "subfolders": ["Notes", "Decisions", "Log"]
+}
 ```
 
 ## Platform notes
